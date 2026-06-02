@@ -1,12 +1,13 @@
 from bson.objectid import ObjectId
-from models.enums.DataBaseEnums import DataBaseEnums
-from models.db_schemes.Data_Chunk import DataChunk
+from models.enums.DataBaseEnums import DataBaseEnum
+from models.db_schemes.DataChunk import DataChunk
 from pymongo import InsertOne
+from .BaseDataModel import BaseDataModel
 
 class ChunkModel(BaseDataModel):
     def __init__(self,db_client:object):
         super().__init__(db_client=db_client)
-        self.collection=self.db_client[DataBaseEnums.COLLECTION_CHUNK_NAME.value]
+        self.collection=self.db_client[DataBaseEnum.COLLECTION_CHUNK_NAME.value]
         
     async def create_chunk(self, chunk:DataChunk):
         result= await self.collection.insert_one(chunk.dict())

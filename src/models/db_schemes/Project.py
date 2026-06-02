@@ -1,9 +1,10 @@
 from ast import alias
 from operator import le
+from os import name
 
 from bson.objectid import ObjectId
 from typing import Optional
-from Pydantic import BaseModel,Field,validator
+from pydantic import BaseModel, Field, validator
 
 
 class Project(BaseModel):
@@ -18,3 +19,14 @@ class Project(BaseModel):
     
     class Config:
         arbitrary_types_allowed=True
+    
+    
+    @classmethod
+    def get_indexes(cls):
+        return[
+            {
+                "keys":[("project_id",1)],
+                 "name" :"project_id_index_1",
+                 "unique":True
+            }
+        ]

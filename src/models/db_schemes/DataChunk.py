@@ -1,5 +1,5 @@
 from pydantic import BaseModel,Field,validator
-from bson.objectid import objectId
+from bson.objectid import ObjectId
 from typing import Optional
 
 class DataChunk(BaseModel):
@@ -8,6 +8,7 @@ class DataChunk(BaseModel):
     chunk_metadata:dict
     chunk_order:int=Field(...,gt=0)
     chunk_project_id:ObjectId
+    chunk_asset_id: ObjectId
 
     class Config:
         arbitrary_types_allowed = True
