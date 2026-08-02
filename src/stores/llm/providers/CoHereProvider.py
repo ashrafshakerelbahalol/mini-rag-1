@@ -46,7 +46,7 @@ class CoHereProvider(LLMInterface):
             return None
 
         return response.text
-    """""
+    """
     
     """
     def embed_text(self, text: str, document_type: str = None):
@@ -69,7 +69,9 @@ class CoHereProvider(LLMInterface):
             self.logger.error("Error while embedding text with Cohere")
             return None
         return response.embeddings.float[0]
+    """
     
+    """
                  
           
     

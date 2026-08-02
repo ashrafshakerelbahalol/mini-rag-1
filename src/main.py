@@ -1,6 +1,6 @@
 
 
-from fastapi import FastAPI
+from fastapi import FastAPI  
 from helpers.config import get_settings
 from routes import base, data
 from motor.motor_asyncio import AsyncIOMotorClient
